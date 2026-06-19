@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
+
+$pageTitle = 'Факультеты';
+
+$stmt = $pdo->query("
+    SELECT
+        id,
+        title,
+        slug,
+        description,
+        image,
+        dean_name,
+        created_at
+    FROM faculties
+    WHERE status = 'active'
+    ORDER BY title ASC
+");
+
+$faculties = $stmt->fetchAll();
+
+require_once __DIR__ . '/../includes/header.php';
+?>
+
+<main class="page-section">
+    <div class="container">
+        <div class="page-heading simple-heading">
+            <p class="page-label">Факультеты</p>
+            <h1>Факультеты университета</h1>
+            <p class="page-description">
+                Основные факультеты, образовательные направления и структура университета.
+            </p>
+        </div>
+
+        <?php if (empty($faculties)): ?>
+            <div class="empty-public-box">
+                Факультеты пока не добавлены.
+            </div>
+        <?php else: ?>
+            <div class="faculty-grid">
+                <?php foreach ($faculties as $item): ?>
+                    <article class="faculty-card">
+                        <a href="<?= appUrl('pages/faculty-details.php?slug=' . urlencode($item['slug'])) ?>" class="faculty-image-link">
+                            <?php if (!empty($item['image'])): ?>
+                                <img
+                                    src="<?= appUrl('assets/uploads/faculties/' . $item['image']) ?>"
+                                    alt="<?= e($item['title']) ?>"
+                                >
+                            <?php else: ?>
+                                <div class="faculty-placeholder">F</div>
+                            <?php endif; ?>
+                        </a>
+
+                        <div class="faculty-card-body">
+                            <h2>
+                                <a href="<?= appUrl('pages/faculty-details.php?slug=' . urlencode($item['slug'])) ?>">
+                                    <?= e($item['title']) ?>
+                                </a>
+                            </h2>
+
+                            <?php if (!empty($item['dean_name'])): ?>
+                                <div class="faculty-dean">
+                                    Декан: <?= e($item['dean_name']) ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if (!empty($item['description'])): ?>
+                                <p>
+                                    <?= e(mb_substr(strip_tags($item['description']), 0, 180)) ?>...
+                                </p>
+                            <?php endif; ?>
+
+                            <a href="<?= appUrl('pages/faculty-details.php?slug=' . urlencode($item['slug'])) ?>" class="read-more">
+                                Подробнее
+                            </a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+</main>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

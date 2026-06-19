@@ -1,0 +1,284 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/helpers.php';
+
+requireAdmin();
+
+$pageTitle = 'Специальности';
+
+function specialtyDegreeLabel(?string $degree): string
+{
+    return match ((string)$degree) {
+        'bachelor' => 'Бакалавриат',
+        'master' => 'Магистратура',
+        'phd' => 'PhD / Докторантура',
+        'other' => 'Другое',
+        default => 'Не указано',
+    };
+}
+
+function specialtyStudyFormLabel(?string $form): string
+{
+    return match ((string)$form) {
+        'full_time' => 'Очная',
+        'part_time' => 'Заочная',
+        'distance' => 'Дистанционная',
+        'other' => 'Другое',
+        default => 'Не указано',
+    };
+}
+
+function specialtyStatusLabel(?string $status): string
+{
+    return match ((string)$status) {
+        'active' => 'Активна',
+        'inactive' => 'Отключена',
+        default => 'Не указано',
+    };
+}
+
+function specialtyTableExists(PDO $pdo): bool
+{
+    $stmt = $pdo->prepare("
+        SELECT COUNT(*)
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = 'specialties'
+    ");
+
+    $stmt->execute();
+
+    return (int)$stmt->fetchColumn() > 0;
+}
+
+$search = trim($_GET['search'] ?? '');
+$degree = trim($_GET['degree'] ?? '');
+$studyForm = trim($_GET['study_form'] ?? '');
+$status = trim($_GET['status'] ?? '');
+
+$specialties = [];
+$tableExists = specialtyTableExists($pdo);
+
+if ($tableExists) {
+    $sql = "
+        SELECT
+            id,
+            title,
+            slug,
+            code,
+            degree,
+            study_form,
+            duration,
+            description,
+            status,
+            sort_order,
+            created_at
+        FROM specialties
+        WHERE 1 = 1
+    ";
+
+    $params = [];
+
+    if ($search !== '') {
+        $sql .= " AND (
+            title LIKE :search_title
+            OR slug LIKE :search_slug
+            OR code LIKE :search_code
+            OR description LIKE :search_description
+        )";
+
+        $searchValue = '%' . $search . '%';
+
+        $params['search_title'] = $searchValue;
+        $params['search_slug'] = $searchValue;
+        $params['search_code'] = $searchValue;
+        $params['search_description'] = $searchValue;
+    }
+
+    if (in_array($degree, ['bachelor', 'master', 'phd', 'other'], true)) {
+        $sql .= " AND degree = :degree";
+        $params['degree'] = $degree;
+    }
+
+    if (in_array($studyForm, ['full_time', 'part_time', 'distance', 'other'], true)) {
+        $sql .= " AND study_form = :study_form";
+        $params['study_form'] = $studyForm;
+    }
+
+    if (in_array($status, ['active', 'inactive'], true)) {
+        $sql .= " AND status = :status";
+        $params['status'] = $status;
+    }
+
+    $sql .= " ORDER BY sort_order ASC, id DESC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $specialties = $stmt->fetchAll();
+}
+
+$flash = adminGetFlash();
+
+require_once __DIR__ . '/../includes/header.php';
+?>
+
+<?php if ($flash): ?>
+    <div class="alert <?= $flash['type'] === 'success' ? 'alert-success' : 'alert-danger' ?>">
+        <?= e($flash['message']) ?>
+    </div>
+<?php endif; ?>
+
+<section class="admin-panel-card">
+    <div class="admin-section-header">
+        <div>
+            <h2>Специальности</h2>
+            <p>Управление образовательными программами.</p>
+        </div>
+
+        <a href="<?= appUrl('admin/specialties/create.php') ?>" class="btn-admin btn-primary-admin">
+            Добавить специальность
+        </a>
+    </div>
+
+    <?php if (!$tableExists): ?>
+        <div class="alert alert-danger">
+            Таблица <strong>specialties</strong> не найдена в базе данных.
+            Сначала восстановите таблицу специальностей через phpMyAdmin.
+        </div>
+    <?php else: ?>
+        <form method="get" class="admin-filter-form">
+            <input
+                type="text"
+                name="search"
+                value="<?= e($search) ?>"
+                placeholder="Поиск по названию, коду, slug"
+            >
+
+            <select name="degree">
+                <option value="">Все уровни</option>
+                <option value="bachelor" <?= $degree === 'bachelor' ? 'selected' : '' ?>>Бакалавриат</option>
+                <option value="master" <?= $degree === 'master' ? 'selected' : '' ?>>Магистратура</option>
+                <option value="phd" <?= $degree === 'phd' ? 'selected' : '' ?>>PhD / Докторантура</option>
+                <option value="other" <?= $degree === 'other' ? 'selected' : '' ?>>Другое</option>
+            </select>
+
+            <select name="study_form">
+                <option value="">Все формы</option>
+                <option value="full_time" <?= $studyForm === 'full_time' ? 'selected' : '' ?>>Очная</option>
+                <option value="part_time" <?= $studyForm === 'part_time' ? 'selected' : '' ?>>Заочная</option>
+                <option value="distance" <?= $studyForm === 'distance' ? 'selected' : '' ?>>Дистанционная</option>
+                <option value="other" <?= $studyForm === 'other' ? 'selected' : '' ?>>Другое</option>
+            </select>
+
+            <select name="status">
+                <option value="">Все статусы</option>
+                <option value="active" <?= $status === 'active' ? 'selected' : '' ?>>Активна</option>
+                <option value="inactive" <?= $status === 'inactive' ? 'selected' : '' ?>>Отключена</option>
+            </select>
+
+            <button type="submit" class="btn-admin btn-secondary-admin">
+                Фильтр
+            </button>
+
+            <a href="<?= appUrl('admin/specialties/index.php') ?>" class="btn-admin btn-light-admin">
+                Сброс
+            </a>
+        </form>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Специальность</th>
+                        <th>Код</th>
+                        <th>Уровень</th>
+                        <th>Форма</th>
+                        <th>Срок</th>
+                        <th>Статус</th>
+                        <th>Сорт.</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($specialties)): ?>
+                        <tr>
+                            <td colspan="9" class="empty-table">
+                                Специальности пока не добавлены.
+                            </td>
+                        </tr>
+                    <?php endif; ?>
+
+                    <?php foreach ($specialties as $item): ?>
+                        <tr>
+                            <td><?= (int)$item['id'] ?></td>
+
+                            <td>
+                                <strong><?= e($item['title']) ?></strong>
+                                <div>
+                                    <code><?= e($item['slug']) ?></code>
+                                </div>
+
+                                <?php if (!empty($item['description'])): ?>
+                                    <div class="table-muted">
+                                        <?= e(mb_substr(strip_tags($item['description']), 0, 120)) ?>...
+                                    </div>
+                                <?php endif; ?>
+                            </td>
+
+                            <td><?= e($item['code'] ?? '—') ?></td>
+                            <td><?= e(specialtyDegreeLabel($item['degree'] ?? null)) ?></td>
+                            <td><?= e(specialtyStudyFormLabel($item['study_form'] ?? null)) ?></td>
+                            <td><?= e($item['duration'] ?? '—') ?></td>
+
+                            <td>
+                                <span class="status-badge status-<?= e($item['status']) ?>">
+                                    <?= e(specialtyStatusLabel($item['status'] ?? null)) ?>
+                                </span>
+                            </td>
+
+                            <td><?= (int)$item['sort_order'] ?></td>
+
+                            <td>
+                                <div class="table-actions">
+                                    <a
+                                        href="<?= appUrl('pages/specialty-details.php?slug=' . urlencode($item['slug'])) ?>"
+                                        class="btn-small btn-view"
+                                        target="_blank"
+                                    >
+                                        Смотреть
+                                    </a>
+
+                                    <a
+                                        href="<?= appUrl('admin/specialties/edit.php?id=' . (int)$item['id']) ?>"
+                                        class="btn-small btn-edit"
+                                    >
+                                        Изменить
+                                    </a>
+
+                                    <form
+                                        method="post"
+                                        action="<?= appUrl('admin/specialties/delete.php') ?>"
+                                        onsubmit="return confirm('Удалить эту специальность?');"
+                                    >
+                                        <input type="hidden" name="id" value="<?= (int)$item['id'] ?>">
+
+                                        <button type="submit" class="btn-small btn-delete">
+                                            Удалить
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</section>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

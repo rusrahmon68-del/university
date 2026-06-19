@@ -1,0 +1,242 @@
+/* HOME_PHOTO_STYLE_EXTRA_V1 */
+
+@media (min-width: 1101px) {
+    .page {
+        width: min(1180px, calc(100% - 48px));
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+
+    .top-header {
+        grid-template-columns: 70px 1fr auto;
+    }
+
+    .main-nav {
+        justify-content: center;
+        gap: 56px;
+        overflow-x: visible;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        min-height: 360px;
+        margin: 18px 18px 16px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .feature-row {
+        grid-template-columns: repeat(4, 1fr);
+        margin: 0 18px 20px;
+    }
+
+    .news-layout {
+        grid-template-columns: minmax(0, 1fr) 250px;
+        margin: 0 18px 24px;
+    }
+
+    .big-news {
+        grid-template-columns: 320px 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+    .page {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .top-header {
+        grid-template-columns: 64px 1fr auto;
+        padding: 12px 16px;
+    }
+
+    .site-title strong {
+        font-size: 19px;
+    }
+
+    .site-title span {
+        font-size: 15px;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+        gap: 34px;
+        padding: 0 18px;
+        overflow-x: auto;
+    }
+
+    .main-nav a {
+        white-space: nowrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-text {
+        padding: 38px 34px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-map {
+        min-height: 230px;
+    }
+
+    .feature-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .news-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .big-news {
+        grid-template-columns: 300px 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        background: #f3f6f6;
+    }
+
+    .page {
+        width: 100%;
+        max-width: 100%;
+        box-shadow: none;
+    }
+
+    .top-header {
+        grid-template-columns: 52px 1fr;
+        gap: 10px;
+        padding: 10px 12px;
+    }
+
+    .logo-mark {
+        width: 52px;
+        height: 44px;
+    }
+
+    .logo-book {
+        width: 48px;
+        height: 27px;
+        border-width: 3px;
+    }
+
+    .logo-sun {
+        width: 28px;
+        height: 28px;
+        left: 12px;
+    }
+
+    .site-title strong {
+        font-size: 15px;
+        line-height: 1.12;
+    }
+
+    .site-title span {
+        font-size: 12px;
+    }
+
+    .lang {
+        grid-column: 1 / -1;
+        justify-self: end;
+        font-size: 13px;
+    }
+
+    .main-nav {
+        height: 46px;
+        gap: 24px;
+        padding: 0 14px;
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .hero {
+        margin: 10px 10px 12px;
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text {
+        padding: 28px 22px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-map {
+        min-height: 190px;
+        padding: 10px;
+    }
+
+    .map-box {
+        width: 280px;
+        height: 170px;
+        transform: scale(0.85);
+    }
+
+    .feature-row {
+        grid-template-columns: 1fr;
+        margin: 0 10px 14px;
+        gap: 12px;
+    }
+
+    .feature-card {
+        min-height: auto;
+    }
+
+    .feature-img {
+        height: 110px;
+    }
+
+    .feature-body h2 {
+        font-size: 20px;
+    }
+
+    .news-layout {
+        grid-template-columns: 1fr;
+        margin: 0 10px 16px;
+    }
+
+    .section-title {
+        height: 48px;
+        font-size: 22px;
+    }
+
+    .big-news {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-card {
+        min-height: 230px;
+    }
+
+    .big-news-body {
+        padding: 24px 20px;
+    }
+
+    .big-news-body h2 {
+        font-size: 21px;
+    }
+
+    .side-box h3 {
+        font-size: 16px;
+    }
+}

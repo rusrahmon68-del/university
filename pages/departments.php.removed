@@ -1,0 +1,131 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
+
+$pageTitle = 'Кафедры';
+
+$facultyId = (int)($_GET['faculty_id'] ?? 0);
+
+$faculties = $pdo
+    ->query("
+        SELECT id, title
+        FROM faculties
+        WHERE status = 'active'
+        ORDER BY title ASC
+    ")
+    ->fetchAll();
+
+$sql = "
+    SELECT
+        d.id,
+        d.title,
+        d.slug,
+        d.description,
+        d.image,
+        d.head_name,
+        f.id AS faculty_id,
+        f.title AS faculty_title,
+        f.slug AS faculty_slug
+    FROM departments d
+    INNER JOIN faculties f ON f.id = d.faculty_id
+    WHERE d.status = 'active'
+      AND f.status = 'active'
+";
+
+$params = [];
+
+if ($facultyId > 0) {
+    $sql .= " AND d.faculty_id = :faculty_id";
+    $params['faculty_id'] = $facultyId;
+}
+
+$sql .= " ORDER BY f.title ASC, d.title ASC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
+$departments = $stmt->fetchAll();
+
+require_once __DIR__ . '/../includes/header.php';
+?>
+
+<main class="page-section">
+    <div class="container">
+        <div class="page-heading simple-heading">
+            <p class="page-label">Кафедры</p>
+            <h1>Кафедры университета</h1>
+            <p class="page-description">
+                Кафедры, образовательные направления и структурные подразделения факультетов.
+            </p>
+        </div>
+
+        <form method="get" class="public-filter-form">
+            <select name="faculty_id">
+                <option value="0">Все факультеты</option>
+                <?php foreach ($faculties as $faculty): ?>
+                    <option value="<?= (int)$faculty['id'] ?>" <?= $facultyId === (int)$faculty['id'] ? 'selected' : '' ?>>
+                        <?= e($faculty['title']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <button type="submit" class="btn btn-primary">Показать</button>
+            <a href="<?= appUrl('pages/departments.php') ?>" class="btn btn-outline">Сброс</a>
+        </form>
+
+        <?php if (empty($departments)): ?>
+            <div class="empty-public-box">
+                Кафедры пока не добавлены.
+            </div>
+        <?php else: ?>
+            <div class="department-grid">
+                <?php foreach ($departments as $item): ?>
+                    <article class="department-card">
+                        <a href="<?= appUrl('pages/department-details.php?slug=' . urlencode($item['slug'])) ?>" class="department-image-link">
+                            <?php if (!empty($item['image'])): ?>
+                                <img
+                                    src="<?= appUrl('assets/uploads/departments/' . $item['image']) ?>"
+                                    alt="<?= e($item['title']) ?>"
+                                >
+                            <?php else: ?>
+                                <div class="department-placeholder">D</div>
+                            <?php endif; ?>
+                        </a>
+
+                        <div class="department-card-body">
+                            <div class="department-faculty">
+                                <?= e($item['faculty_title']) ?>
+                            </div>
+
+                            <h2>
+                                <a href="<?= appUrl('pages/department-details.php?slug=' . urlencode($item['slug'])) ?>">
+                                    <?= e($item['title']) ?>
+                                </a>
+                            </h2>
+
+                            <?php if (!empty($item['head_name'])): ?>
+                                <div class="faculty-dean">
+                                    Заведующий: <?= e($item['head_name']) ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if (!empty($item['description'])): ?>
+                                <p>
+                                    <?= e(mb_substr(strip_tags($item['description']), 0, 170)) ?>...
+                                </p>
+                            <?php endif; ?>
+
+                            <a href="<?= appUrl('pages/department-details.php?slug=' . urlencode($item['slug'])) ?>" class="read-more">
+                                Подробнее
+                            </a>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+    </div>
+</main>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

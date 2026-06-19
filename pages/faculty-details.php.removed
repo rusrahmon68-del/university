@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
+
+$slug = trim($_GET['slug'] ?? '');
+
+if ($slug === '') {
+    http_response_code(404);
+    require_once __DIR__ . '/../404.php';
+    exit;
+}
+
+$stmt = $pdo->prepare("
+    SELECT *
+    FROM faculties
+    WHERE slug = :slug
+      AND status = 'active'
+    LIMIT 1
+");
+
+$stmt->execute([
+    'slug' => $slug,
+]);
+
+$faculty = $stmt->fetch();
+
+if (!$faculty) {
+    http_response_code(404);
+    require_once __DIR__ . '/../404.php';
+    exit;
+}
+
+$pageTitle = $faculty['title'];
+$metaDescription = mb_substr(strip_tags($faculty['description'] ?? ''), 0, 160);
+
+require_once __DIR__ . '/../includes/header.php';
+?>
+
+<main class="page-section">
+    <div class="container">
+        <article class="content-page faculty-detail-page">
+            <div class="page-heading">
+                <p class="page-label">Факультет</p>
+                <h1><?= e($faculty['title']) ?></h1>
+
+                <?php if (!empty($faculty['dean_name'])): ?>
+                    <div class="news-detail-meta">
+                        <span>Декан: <?= e($faculty['dean_name']) ?></span>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <?php if (!empty($faculty['image'])): ?>
+                <img
+                    src="<?= appUrl('assets/uploads/faculties/' . $faculty['image']) ?>"
+                    alt="<?= e($faculty['title']) ?>"
+                    class="faculty-detail-image"
+                >
+            <?php endif; ?>
+
+            <div class="content-body">
+                <?= $faculty['description'] ?: '<p>Описание факультета пока не добавлено.</p>' ?>
+            </div>
+
+            <div class="back-link-box">
+                <a href="<?= appUrl('pages/faculties.php') ?>" class="btn btn-outline">
+                    Все факультеты
+                </a>
+            </div>
+        </article>
+    </div>
+</main>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

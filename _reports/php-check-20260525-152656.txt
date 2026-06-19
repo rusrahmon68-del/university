@@ -1,0 +1,115 @@
+﻿PROJECT CHECK REPORT
+Root: C:\xampp\htdocs\web
+Date: 05/25/2026 15:26:56
+
+[OK] 404.php
+[OK] dev-check-translations.php
+[OK] index.backup-before-public-design-v2.php
+[OK] index.backup-before-remove-faculties-departments.php
+[OK] index.php
+[OK] page.php
+[OK] public-check.php
+[OK] admin\home-images.php
+[OK] admin\image-action.php
+[OK] admin\index.php
+[OK] admin\login.php
+[OK] admin\logout.php
+[OK] admin\migrate-image-columns.php
+[OK] admin\_auto-entity-image.php
+[OK] admin\_entity-image.php
+[OK] admin\_image-helper.php
+[OK] admin\announcements\create.php
+[OK] admin\announcements\delete.php
+[OK] admin\announcements\edit.php
+[OK] admin\announcements\index.php
+[OK] admin\articles\create.php
+[OK] admin\articles\delete.php
+[OK] admin\articles\edit.php
+[OK] admin\articles\index.php
+[OK] admin\contact-messages\delete.php
+[OK] admin\contact-messages\index.php
+[OK] admin\contact-messages\view.php
+[OK] admin\departments\create.php
+[OK] admin\departments\delete.php
+[OK] admin\departments\edit.php
+[OK] admin\departments\index.php
+[OK] admin\documents\create.php
+[OK] admin\documents\delete.php
+[OK] admin\documents\edit.php
+[OK] admin\documents\index.php
+[OK] admin\faculties\create.php
+[OK] admin\faculties\delete.php
+[OK] admin\faculties\edit.php
+[OK] admin\faculties\index.php
+[OK] admin\gallery\create.php
+[OK] admin\gallery\delete.php
+[OK] admin\gallery\edit.php
+[OK] admin\gallery\index.php
+[OK] admin\includes\auth.php
+[OK] admin\includes\footer.php
+[OK] admin\includes\header.php
+[OK] admin\includes\helpers.php
+[OK] admin\includes\sidebar.php
+[OK] admin\menu-items\create.php
+[OK] admin\menu-items\delete.php
+[OK] admin\menu-items\edit.php
+[OK] admin\menu-items\index.php
+[OK] admin\menu-items\sort.php
+[OK] admin\menus\create.php
+[OK] admin\menus\delete.php
+[OK] admin\menus\edit.php
+[OK] admin\menus\index.php
+[OK] admin\news\create.php
+[OK] admin\news\delete.php
+[OK] admin\news\edit.php
+[OK] admin\news\index.php
+[OK] admin\pages\create.php
+[OK] admin\pages\delete.php
+[OK] admin\pages\edit.php
+[OK] admin\pages\index.php
+[OK] admin\settings\index.php
+[OK] admin\specialties\create.php
+[OK] admin\specialties\delete.php
+[OK] admin\specialties\edit.php
+[OK] admin\specialties\index.php
+[OK] admin\users\create.php
+[OK] admin\users\delete.php
+[OK] admin\users\edit.php
+[OK] admin\users\index.php
+[OK] config\app.php
+[OK] config\constants.php
+[OK] config\database.php
+[OK] includes\footer.php
+[OK] includes\functions.php
+[OK] includes\header.backup-before-public-design-v2.php
+[OK] includes\header.php
+[OK] includes\language.backup-before-duplicates-20260521-002300.php
+[OK] includes\language.php
+[OK] includes\localized.php
+[OK] includes\menu-functions.php
+[OK] includes\navbar.php
+[OK] includes\pagination.php
+[OK] includes\security.php
+[OK] includes\site-settings.php
+[OK] pages\announcement-details.php
+[OK] pages\announcements.php
+[OK] pages\article-details.php
+[OK] pages\articles.php
+[OK] pages\contact.php
+[OK] pages\document-download.php
+[OK] pages\documents.php
+[OK] pages\gallery.php
+[OK] pages\news-details.php
+[OK] pages\news.php
+[OK] pages\page.php
+[OK] pages\search.php
+[OK] pages\specialties.php
+[OK] pages\specialty-details.php
+
+================ HTML CSS SIMPLE CHECKS ================
+[WARNING] nested style tag found: pages\announcement-details.php
+[WARNING] nested style tag found: pages\article-details.php
+[WARNING] nested style tag found: pages\news-details.php
+[WARNING] nested style tag found: pages\specialty-details.php
+
+TOTAL PHP SYNTAX ERRORS: 0

@@ -1,0 +1,14 @@
+# PUBLIC_HTACCESS_SAFE_V1
+
+DirectoryIndex index.php
+
+ErrorDocument 404 /web/404.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /web/
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /web/404.php [L]
+</IfModule>
