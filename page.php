@@ -4,7 +4,8 @@
 declare(strict_types=1);
 
 $queryString = (string)($_SERVER['QUERY_STRING'] ?? '');
-$target = '/web/pages/page.php';
+// ponytail: relative redirect resolves against /page.php → /pages/page.php on any base (no config needed)
+$target = 'pages/page.php';
 
 if ($queryString !== '') {
     $target .= '?' . $queryString;

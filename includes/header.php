@@ -82,7 +82,7 @@ if (!function_exists('photoHeaderText')) {
 if (!function_exists('photoHeaderLangUrl')) {
     function photoHeaderLangUrl(string $lang): string
     {
-        $path = $_SERVER['PHP_SELF'] ?? '/web/index.php';
+        $path = $_SERVER['PHP_SELF'] ?? '/index.php';
         $query = $_GET ?? [];
         $query['lang'] = $lang;
 

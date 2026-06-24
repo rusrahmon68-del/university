@@ -82,23 +82,23 @@ if (!function_exists('photoHomeText')) {
                 'en' => 'A key indicator of budget transparency and access to financial information in Tajikistan.',
             ],
             'more' => [
-                'tg' => 'ПОДРОБНЕЕ',
+                'tg' => 'БАТАФСИЛ',
                 'ru' => 'ПОДРОБНЕЕ',
                 'en' => 'READ MORE',
             ],
             'research_card' => [
-                'tg' => 'RESEARCH ТАДҚИҚОТИ НАВ',
-                'ru' => 'RESEARCH НОВЫЕ ИССЛЕДОВАНИЯ',
-                'en' => 'RESEARCH NEW STUDIES',
+                'tg' => 'ТАДҚИҚОТИ НАВ',
+                'ru' => 'НОВЫЕ ИССЛЕДОВАНИЯ',
+                'en' => 'NEW STUDIES',
             ],
             'events_card' => [
-                'tg' => 'EVENTS ЧОРАБИНИҲО',
-                'ru' => 'EVENTS МЕРОПРИЯТИЯ',
+                'tg' => 'ЧОРАБИНИҲО',
+                'ru' => 'МЕРОПРИЯТИЯ',
                 'en' => 'EVENTS',
             ],
             'interactive_card' => [
-                'tg' => 'INTERACTIVE БУҶЕТ',
-                'ru' => 'INTERACTIVE БЮДЖЕТ',
+                'tg' => 'БУҶЕТИ ИНТЕРАКТИВӢ',
+                'ru' => 'ИНТЕРАКТИВНЫЙ БЮДЖЕТ',
                 'en' => 'INTERACTIVE BUDGET',
             ],
             'journal' => [
@@ -122,12 +122,12 @@ if (!function_exists('photoHomeText')) {
                 'en' => 'Digital tools for budget data analysis.',
             ],
             'journal_text' => [
-                'tg' => 'О журнале',
+                'tg' => 'Дар бораи маҷалла',
                 'ru' => 'О журнале',
                 'en' => 'About journal',
             ],
             'all_news' => [
-                'tg' => 'Все новости',
+                'tg' => 'Ҳамаи хабарҳо',
                 'ru' => 'Все новости',
                 'en' => 'All news',
             ],
@@ -142,12 +142,12 @@ if (!function_exists('photoHomeText')) {
                 'en' => 'STRATEGY',
             ],
             'education' => [
-                'tg' => 'ОБРАЗОВАНИЕ',
+                'tg' => 'ТАҲСИЛОТ',
                 'ru' => 'ОБРАЗОВАНИЕ',
                 'en' => 'EDUCATION',
             ],
             'environment' => [
-                'tg' => 'ОКРУЖАЮЩАЯ СРЕДА',
+                'tg' => 'МУҲИТИ ЗИСТ',
                 'ru' => 'ОКРУЖАЮЩАЯ СРЕДА',
                 'en' => 'ENVIRONMENT',
             ],
@@ -416,7 +416,7 @@ $aspireImage = photoHomeImage('aspire');
             margin: 0;
             background: #e9eef0;
             color: #21313a;
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: var(--font-base);
         }
 
         a {
@@ -557,7 +557,7 @@ $aspireImage = photoHomeImage('aspire');
         /* HOME_HERO_NEWS_CAROUSEL_V1 */
 
         .hero-carousel {
-            margin: 18px 18px 16px;
+            margin: 18px 18px var(--space-6);
             min-height: 360px;
             border-radius: 8px;
             overflow: hidden;
@@ -799,7 +799,7 @@ $aspireImage = photoHomeImage('aspire');
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: var(--swap-gap);
-            margin: 0 18px 20px;
+            margin: 0 18px var(--space-6);
             position: relative;
         }
 
@@ -813,122 +813,6 @@ $aspireImage = photoHomeImage('aspire');
             display: flex;
             flex-direction: column;
             position: relative;
-            will-change: transform;
-            /* animation-duration: 18s;
-            animation-timing-function: ease-in-out;
-            animation-iteration-count: infinite; */
-        }
-
-        /* .feature-row:hover .feature-card {
-            animation-play-state: paused;
-        } */
-
-        .feature-card:nth-child(1) {
-            animation-name: homeCardSwap1;
-            z-index: 4;
-        }
-
-        .feature-card:nth-child(2) {
-            animation-name: homeCardSwap2;
-            z-index: 3;
-        }
-
-        .feature-card:nth-child(3) {
-            animation-name: homeCardSwap3;
-            z-index: 2;
-        }
-
-        .feature-card:nth-child(4) {
-            animation-name: homeCardSwap4;
-            z-index: 1;
-        }
-
-        @keyframes homeCardSwap1 {
-            0%, 20% {
-                transform: translateX(0);
-            }
-
-            25%, 45% {
-                transform: translateX(calc(100% + var(--swap-gap)));
-            }
-
-            50%, 70% {
-                transform: translateX(calc((100% + var(--swap-gap)) * 2));
-            }
-
-            75%, 95% {
-                transform: translateX(calc((100% + var(--swap-gap)) * 3));
-            }
-
-            100% {
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes homeCardSwap2 {
-            0%, 20% {
-                transform: translateX(0);
-            }
-
-            25%, 45% {
-                transform: translateX(calc(100% + var(--swap-gap)));
-            }
-
-            50%, 70% {
-                transform: translateX(calc((100% + var(--swap-gap)) * 2));
-            }
-
-            75%, 95% {
-                transform: translateX(calc((100% + var(--swap-gap)) * -1));
-            }
-
-            100% {
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes homeCardSwap3 {
-            0%, 20% {
-                transform: translateX(0);
-            }
-
-            25%, 45% {
-                transform: translateX(calc(100% + var(--swap-gap)));
-            }
-
-            50%, 70% {
-                transform: translateX(calc((100% + var(--swap-gap)) * -2));
-            }
-
-            75%, 95% {
-                transform: translateX(calc((100% + var(--swap-gap)) * -1));
-            }
-
-            100% {
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes homeCardSwap4 {
-            0%, 20% {
-                transform: translateX(0);
-            }
-
-            25%, 45% {
-                transform: translateX(calc((100% + var(--swap-gap)) * -3));
-            }
-
-            50%, 70% {
-                transform: translateX(calc((100% + var(--swap-gap)) * -2));
-            }
-
-            75%, 95% {
-                transform: translateX(calc((100% + var(--swap-gap)) * -1));
-            }
-
-            100% {
-                transform: translateX(0);
-            }
         }
 
         .feature-img {
@@ -1012,7 +896,7 @@ $aspireImage = photoHomeImage('aspire');
             display: grid;
             grid-template-columns: minmax(0, 1fr) 250px;
             gap: 16px;
-            margin: 0 18px 24px;
+            margin: 0 18px var(--space-6);
         }
 
         .news-main {
@@ -1028,9 +912,11 @@ $aspireImage = photoHomeImage('aspire');
             align-items: center;
             justify-content: center;
             color: #263d46;
-            font-size: 28px;
-            font-weight: 500;
-            margin-bottom: 16px;
+            font-size: 24px;
+            font-weight: var(--fw-black);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: var(--space-4);
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
 
